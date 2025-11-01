@@ -103,8 +103,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'danymudho@gmail.com'
-EMAIL_HOST_PASSWORD = '6475dany1999!'
+EMAIL_HOST_USER = 'mudho@gmail.com'
+EMAIL_HOST_PASSWORD = 'admin123'
 
 # Custom settings
 COMPANY_NAME = "Dtech Software Solutions"
