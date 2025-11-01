@@ -11,7 +11,6 @@
         padding: 2rem;
         margin-bottom: 2rem;
     }
-    
     .gallery-item {
         position: relative;
         border-radius: 12px;
@@ -20,18 +19,15 @@
         transition: all 0.3s ease;
         margin-bottom: 2rem;
     }
-    
     .gallery-item:hover {
         transform: translateY(-10px);
         box-shadow: 0 15px 30px rgba(0,0,0,0.2);
     }
-    
     .gallery-image {
         width: 100%;
         height: 250px;
         object-fit: cover;
     }
-    
     .gallery-overlay {
         position: absolute;
         top: 0;
@@ -46,18 +42,15 @@
         opacity: 0;
         transition: opacity 0.3s ease;
     }
-    
     .gallery-item:hover .gallery-overlay {
         opacity: 1;
     }
-    
     .before-after-container {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
         margin-bottom: 1rem;
     }
-    
     .before-after-label {
         text-align: center;
         font-weight: bold;
@@ -139,12 +132,15 @@
             <h2 class="display-5 fw-bold">Showcase Projects</h2>
             <p class="lead text-muted">Some of our most impressive work and successful projects</p>
         </div>
-        
         <div class="row">
             {% for image in featured_images %}
             <div class="col-lg-4 col-md-6">
                 <div class="gallery-item">
-                    <img src="{{ image.image.url }}" alt="{{ image.title }}" class="gallery-image">
+                    {% if image.image %}
+                        <img src="{{ image.image.url }}" alt="{{ image.title }}" class="gallery-image">
+                    {% else %}
+                        <img src="{% static 'images/default-placeholder.jpg' %}" alt="Placeholder" class="gallery-image">
+                    {% endif %}
                     <div class="gallery-overlay">
                         <div>
                             <h5 class="fw-bold mb-2">{{ image.title }}</h5>
@@ -168,7 +164,6 @@
             <h2 class="display-5 fw-bold">Before & After Repairs</h2>
             <p class="lead text-muted">See the amazing transformations we've achieved for our clients</p>
         </div>
-        
         <div class="row">
             {% for image in images %}
                 {% if image.before_image and image.after_image %}
@@ -207,12 +202,15 @@
             <h3 class="fw-bold">Complete Portfolio</h3>
             <p class="text-muted">Browse through all our completed projects and work samples</p>
         </div>
-        
         <div class="row">
             {% for image in images %}
             <div class="col-lg-4 col-md-6 mb-4">
                 <div class="gallery-item">
-                    <img src="{{ image.image.url }}" alt="{{ image.title }}" class="gallery-image">
+                    {% if image.image %}
+                        <img src="{{ image.image.url }}" alt="{{ image.title }}" class="gallery-image">
+                    {% else %}
+                        <img src="{% static 'images/default-placeholder.jpg' %}" alt="Placeholder" class="gallery-image">
+                    {% endif %}
                     <div class="gallery-overlay">
                         <div>
                             <h6 class="fw-bold mb-1">{{ image.title }}</h6>
@@ -258,21 +256,13 @@
     function applyFilters() {
         const category = document.getElementById('categoryFilter').value;
         const type = document.getElementById('typeFilter').value;
-        
         let url = '{% url "gallery" %}';
         const params = new URLSearchParams();
-        
         if (category) params.append('category', category);
         if (type) params.append('type', type);
-        
-        if (params.toString()) {
-            url += '?' + params.toString();
-        }
-        
+        if (params.toString()) url += '?' + params.toString();
         window.location.href = url;
     }
-    
-    // Auto-apply filters when select changes
     document.getElementById('categoryFilter').addEventListener('change', applyFilters);
     document.getElementById('typeFilter').addEventListener('change', applyFilters);
 </script>
