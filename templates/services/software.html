@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Software Services - {{ company_name }}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .service-hero {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    padding: 120px 0 60px;
+    color: white;
+  }
+
+  .service-category {
+    margin-bottom: 3rem;
+  }
+
+  .category-header {
+    border-left: 5px solid var(--primary-color);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .service-item-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .service-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+  }
+
+  .price-tag {
+    background: var(--success-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .feature-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .feature-list li:last-child {
+    border-bottom: none;
+  }
+
+  .feature-list li i {
+    color: var(--success-color);
+    margin-right: 0.5rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Software Services Hero -->
+<section class="service-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold mb-3">Software Services</h1>
+        <p class="lead mb-4">
+          Professional software solutions to enhance your productivity, security, and digital experience.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'booking' %}?service=software" class="btn btn-light btn-lg">
+            <i class="fas fa-calendar-check me-2"></i>Book Software Service
+          </a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-envelope me-2"></i>Get Consultation
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <i class="fas fa-code display-1 text-warning opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary mb-3">Our Expertise</span>
+      <h2 class="display-5 fw-bold mb-3">Comprehensive Software Solutions</h2>
+      <p class="lead text-muted">
+        From installation to troubleshooting, we provide end-to-end software services
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="bg-primary rounded-circle p-4 mx-auto mb-3" style="width: 100px; height: 100px">
+          <i class="fas fa-download text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Installation & Setup</h5>
+        <p class="text-muted">Professional software installation and configuration</p>
+      </div>
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="bg-success rounded-circle p-4 mx-auto mb-3" style="width: 100px; height: 100px">
+          <i class="fas fa-shield-alt text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Security & Maintenance</h5>
+        <p class="text-muted">Keep your systems secure and up-to-date</p>
+      </div>
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="bg-warning rounded-circle p-4 mx-auto mb-3" style="width: 100px; height: 100px">
+          <i class="fas fa-graduation-cap text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Academic Tools</h5>
+        <p class="text-muted">Educational and productivity software solutions</p>
+      </div>
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="bg-info rounded-circle p-4 mx-auto mb-3" style="width: 100px; height: 100px">
+          <i class="fas fa-palette text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Creative Suite</h5>
+        <p class="text-muted">Design and multimedia software installation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Software Services by Category -->
+<section class="py-5">
+  <div class="container">
+
+    <!-- Core Software Installation & Setup -->
+    <div class="service-category">
+      <div class="category-header">
+        <span class="badge bg-primary mb-2">Category 1</span>
+        <h2 class="fw-bold">Core Software Installation & Setup</h2>
+        <p class="text-muted">
+          Professional installation and configuration of essential software packages
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for service in services %}
+          {% if service.category == 'installation' %}
+            <div class="col-lg-4 col-md-6">
+              <div class="service-item-card bg-white p-4">
+                <div class="service-icon bg-primary text-white">
+                  <i class="{{ service.icon }}"></i>
+                </div>
+                <h4 class="fw-bold text-center mb-3">{{ service.name }}</h4>
+                <p class="text-muted text-center mb-4">{{ service.description }}</p>
+
+                <div class="feature-list mb-4">
+                  <li><i class="fas fa-check"></i> Professional Installation</li>
+                  <li><i class="fas fa-check"></i> Configuration & Setup</li>
+                  <li><i class="fas fa-check"></i> User Training</li>
+                  <li><i class="fas fa-check"></i> Ongoing Support</li>
+                </div>
+
+                <div class="text-center mb-3">
+                  <span class="price-tag">${{ service.price }}</span>
+                  <small class="text-muted d-block mt-1">Duration: {{ service.duration }}</small>
+                </div>
+
+                <div class="text-center">
+                  <a href="{% url 'booking' %}?service=software&type={{ service.name|urlencode }}" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-calendar-plus me-2"></i>Book This Service
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Security & Maintenance -->
+    <div class="service-category">
+      <div class="category-header">
+        <span class="badge bg-success mb-2">Category 2</span>
+        <h2 class="fw-bold">Security & Maintenance</h2>
+        <p class="text-muted">
+          Protect your systems and data with comprehensive security solutions
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for service in services %}
+          {% if service.category == 'security' %}
+            <div class="col-lg-4 col-md-6">
+              <div class="service-item-card bg-white p-4">
+                <div class="service-icon bg-success text-white">
+                  <i class="{{ service.icon }}"></i>
+                </div>
+                <h4 class="fw-bold text-center mb-3">{{ service.name }}</h4>
+                <p class="text-muted text-center mb-4">{{ service.description }}</p>
+
+                <div class="feature-list mb-4">
+                  <li><i class="fas fa-check"></i> Security Assessment</li>
+                  <li><i class="fas fa-check"></i> Antivirus Installation</li>
+                  <li><i class="fas fa-check"></i> Firewall Configuration</li>
+                  <li><i class="fas fa-check"></i> Regular Updates</li>
+                </div>
+
+                <div class="text-center mb-3">
+                  <span class="price-tag">${{ service.price }}</span>
+                  <small class="text-muted d-block mt-1">Duration: {{ service.duration }}</small>
+                </div>
+
+                <div class="text-center">
+                  <a href="{% url 'booking' %}?service=software&type={{ service.name|urlencode }}" class="btn btn-outline-success btn-sm">
+                    <i class="fas fa-shield-alt me-2"></i>Secure My System
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Academic & Productivity Tools -->
+    <div class="service-category">
+      <div class="category-header">
+        <span class="badge bg-warning mb-2">Category 3</span>
+        <h2 class="fw-bold">Academic & Productivity Tools</h2>
+        <p class="text-muted">
+          Enhance learning and productivity with specialized software solutions
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for service in services %}
+          {% if service.category == 'academic' %}
+            <div class="col-lg-4 col-md-6">
+              <div class="service-item-card bg-white p-4">
+                <div class="service-icon bg-warning text-white">
+                  <i class="{{ service.icon }}"></i>
+                </div>
+                <h4 class="fw-bold text-center mb-3">{{ service.name }}</h4>
+                <p class="text-muted text-center mb-4">{{ service.description }}</p>
+
+                <div class="feature-list mb-4">
+                  <li><i class="fas fa-check"></i> Educational Software</li>
+                  <li><i class="fas fa-check"></i> Productivity Suite</li>
+                  <li><i class="fas fa-check"></i> Research Tools</li>
+                  <li><i class="fas fa-check"></i> Collaboration Setup</li>
+                </div>
+
+                <div class="text-center mb-3">
+                  <span class="price-tag">${{ service.price }}</span>
+                  <small class="text-muted d-block mt-1">Duration: {{ service.duration }}</small>
+                </div>
+
+                <div class="text-center">
+                  <a href="{% url 'booking' %}?service=software&type={{ service.name|urlencode }}" class="btn btn-outline-warning btn-sm">
+                    <i class="fas fa-graduation-cap me-2"></i>Get Academic Tools
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Design & Creative Tools -->
+    <div class="service-category">
+      <div class="category-header">
+        <span class="badge bg-info mb-2">Category 4</span>
+        <h2 class="fw-bold">Design & Creative Tools</h2>
+        <p class="text-muted">
+          Unleash your creativity with professional design and multimedia software
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for service in services %}
+          {% if service.category == 'design' %}
+            <div class="col-lg-4 col-md-6">
+              <div class="service-item-card bg-white p-4">
+                <div class="service-icon bg-info text-white">
+                  <i class="{{ service.icon }}"></i>
+                </div>
+                <h4 class="fw-bold text-center mb-3">{{ service.name }}</h4>
+                <p class="text-muted text-center mb-4">{{ service.description }}</p>
+
+                <div class="feature-list mb-4">
+                  <li><i class="fas fa-check"></i> Creative Suite Installation</li>
+                  <li><i class="fas fa-check"></i> Plugin Configuration</li>
+                  <li><i class="fas fa-check"></i> Performance Optimization</li>
+                  <li><i class="fas fa-check"></i> Workflow Setup</li>
+                </div>
+
+                <div class="text-center mb-3">
+                  <span class="price-tag">${{ service.price }}</span>
+                  <small class="text-muted d-block mt-1">Duration: {{ service.duration }}</small>
+                </div>
+
+                <div class="text-center">
+                  <a href="{% url 'booking' %}?service=software&type={{ service.name|urlencode }}" class="btn btn-outline-info btn-sm">
+                    <i class="fas fa-palette me-2"></i>Setup Creative Tools
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-4">Ready to Enhance Your Software Experience?</h2>
+    <p class="lead mb-4">Get professional software solutions tailored to your specific needs</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="{% url 'booking' %}?service=software" class="btn btn-light btn-lg">
+        <i class="fas fa-calendar-check me-2"></i>Book Software Service
+      </a>
+      <a href="tel:{{ company_phone }}" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-phone me-2"></i>Call for Consultation
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+cd 

@@ -1,0 +1,434 @@
+{% extends 'base.html' %} {% load static %} {% block title %}IT Products - {{
+company_name }}{% endblock %} {% block extra_css %}
+<style>
+  .products-hero {
+    background: linear-gradient(
+      135deg,
+      var(--primary-color) 0%,
+      var(--primary-dark) 100%
+    );
+    padding: 120px 0 60px;
+    color: white;
+  }
+
+  .product-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-image {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+  }
+
+  .price-tag {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .original-price {
+    text-decoration: line-through;
+    color: var(--gray-color);
+    font-size: 1rem;
+  }
+
+  .filter-sidebar {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .stock-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+  }
+
+  .category-badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Products Hero -->
+<section class="products-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold mb-3">IT Products & Equipment</h1>
+        <p class="lead mb-4">
+          Quality laptops, computers, and IT equipment at competitive prices.
+          Perfect for students, professionals, and businesses.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#products" class="btn btn-light btn-lg">
+            <i class="fas fa-laptop me-2"></i>Browse Products
+          </a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-question-circle me-2"></i>Get Recommendation
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <i class="fas fa-laptop display-1 text-warning opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="py-5" id="products">
+  <div class="container">
+    <div class="row">
+      <!-- Sidebar Filters -->
+      <div class="col-lg-3 mb-4">
+        <div class="filter-sidebar">
+          <h5 class="fw-bold mb-4">Filter Products</h5>
+
+          <!-- Product Type Filter -->
+          <div class="filter-group">
+            <h6 class="fw-semibold mb-3">Product Type</h6>
+            <div class="d-flex flex-wrap gap-2">
+              <a
+                href="?type=all{% if selected_category %}&category={{ selected_category }}{% endif %}"
+                class="category-badge {% if selected_type == 'all' or not selected_type %}bg-primary{% else %}bg-secondary{% endif %}"
+              >
+                All
+              </a>
+              {% for type_code, type_name in product_types %}
+              <a
+                href="?type={{ type_code }}{% if selected_category %}&category={{ selected_category }}{% endif %}"
+                class="category-badge {% if selected_type == type_code %}bg-primary{% else %}bg-secondary{% endif %}"
+              >
+                {{ type_name }}
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <h6 class="fw-semibold mb-3">Categories</h6>
+            <div class="list-group list-group-flush">
+              <a
+                href="?{% if selected_type %}type={{ selected_type }}{% endif %}"
+                class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}"
+              >
+                All Categories
+              </a>
+              {% for category in categories %}
+              <a
+                href="?category={{ category.slug }}{% if selected_type %}&type={{ selected_type }}{% endif %}"
+                class="list-group-item list-group-item-action {% if selected_category == category.slug %}active{% endif %}"
+              >
+                {{ category.name }}
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-group">
+            <h6 class="fw-semibold mb-3">Price Range</h6>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="priceRange"
+                id="priceAll"
+                checked
+              />
+              <label class="form-check-label" for="priceAll">All Prices</label>
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="priceRange"
+                id="priceUnder500"
+              />
+              <label class="form-check-label" for="priceUnder500"
+                >Under $500</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="priceRange"
+                id="price500to1000"
+              />
+              <label class="form-check-label" for="price500to1000"
+                >$500 - $1000</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="priceRange"
+                id="priceOver1000"
+              />
+              <label class="form-check-label" for="priceOver1000"
+                >Over $1000</label
+              >
+            </div>
+          </div>
+
+          <!-- Stock Status -->
+          <div class="filter-group">
+            <h6 class="fw-semibold mb-3">Availability</h6>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="inStock"
+                checked
+              />
+              <label class="form-check-label" for="inStock"
+                >In Stock Only</label
+              >
+            </div>
+          </div>
+
+          <!-- Reset Filters -->
+          <div class="text-center">
+            <a
+              href="{% url 'product_list' %}"
+              class="btn btn-outline-primary btn-sm"
+            >
+              <i class="fas fa-times me-2"></i>Reset Filters
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Contact -->
+        <div class="filter-sidebar bg-primary text-white">
+          <h6 class="fw-bold mb-3">Need Help Choosing?</h6>
+          <p class="small mb-3">
+            Our experts can help you select the right product for your needs.
+          </p>
+          <a href="{% url 'contact' %}" class="btn btn-light btn-sm w-100">
+            <i class="fas fa-headset me-2"></i>Get Expert Advice
+          </a>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="fw-bold mb-0">
+            {% if selected_type and selected_type != 'all' %} {{
+            selected_type|title }} Products {% elif selected_category %} {{
+            selected_category|title }} {% else %} All Products {% endif %}
+            <span class="text-muted fs-6">({{ products|length }} items)</span>
+          </h4>
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" style="width: auto">
+              <option>Sort by: Featured</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          {% for product in products %}
+          <div
+            class="col-xl-4 col-lg-6 mb-4"
+            data-type="{{ product.product_type }}"
+            data-price="{{ product.price }}"
+          >
+            <div class="product-card bg-white">
+              {% if product.image %}
+              <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                class="product-image"
+              />
+              {% else %}
+              <div
+                class="product-image bg-light d-flex align-items-center justify-content-center"
+              >
+                <i class="fas fa-laptop fa-3x text-muted"></i>
+              </div>
+              {% endif %}
+
+              <div class="product-badge">
+                <span
+                  class="badge bg-{% if product.product_type == 'hardware' %}warning{% elif product.product_type == 'software' %}primary{% else %}info{% endif %}"
+                >
+                  {{ product.get_product_type_display }}
+                </span>
+              </div>
+
+              <div class="stock-badge">
+                {% if product.in_stock %}
+                <span class="badge bg-success">In Stock</span>
+                {% else %}
+                <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+              </div>
+
+              <div class="p-4">
+                <h5 class="fw-bold mb-2">{{ product.name }}</h5>
+                <p class="text-muted small mb-3">
+                  {{ product.description|truncatewords:15 }}
+                </p>
+
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <div class="price-tag">${{ product.price }}</div>
+                  <span class="badge bg-light text-dark"
+                    >{{ product.category.name }}</span
+                  >
+                </div>
+
+                <div class="specifications small text-muted mb-3">
+                  {{ product.specifications|truncatewords:20 }}
+                </div>
+
+                <div class="d-flex gap-2">
+                  <a
+                    href="{% url 'product_detail' product.pk %}"
+                    class="btn btn-outline-primary btn-sm flex-grow-1"
+                  >
+                    <i class="fas fa-eye me-2"></i>View Details
+                  </a>
+                  {% if product.in_stock %}
+                  <a
+                    href="{% url 'contact' %}?product={{ product.name|urlencode }}"
+                    class="btn btn-primary btn-sm"
+                  >
+                    <i class="fas fa-shopping-cart me-2"></i>Inquire
+                  </a>
+                  {% else %}
+                  <button class="btn btn-secondary btn-sm" disabled>
+                    <i class="fas fa-clock me-2"></i>Notify Me
+                  </button>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-search display-1 text-muted mb-3"></i>
+            <h4 class="text-muted">No products found</h4>
+            <p class="text-muted">
+              Try adjusting your filters or check back later for new arrivals.
+            </p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary">
+              <i class="fas fa-times me-2"></i>Clear Filters
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Load More Button -->
+        {% if products|length >= 9 %}
+        <div class="text-center mt-4">
+          <button class="btn btn-outline-primary">
+            <i class="fas fa-sync me-2"></i>Load More Products
+          </button>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-dark text-white">
+  <div class="container text-center">
+    <h3 class="fw-bold mb-3">Can't Find What You're Looking For?</h3>
+    <p class="lead mb-4">
+      We can source specific IT products for you. Contact us with your
+      requirements.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-envelope me-2"></i>Request Product
+      </a>
+      <a href="tel:{{ company_phone }}" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-phone me-2"></i>Call for Quote
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Price filter functionality
+    const priceRadios = document.querySelectorAll('input[name="priceRange"]');
+    const inStockCheckbox = document.getElementById("inStock");
+
+    function filterProducts() {
+      const selectedPrice = document.querySelector(
+        'input[name="priceRange"]:checked'
+      ).id;
+      const showInStockOnly = inStockCheckbox.checked;
+
+      document.querySelectorAll(".col-xl-4").forEach((card) => {
+        const price = parseFloat(card.getAttribute("data-price"));
+        const inStock = card.querySelector(".badge.bg-success") !== null;
+        let show = true;
+
+        // Price filter
+        if (selectedPrice === "priceUnder500" && price >= 500) show = false;
+        if (selectedPrice === "price500to1000" && (price < 500 || price > 1000))
+          show = false;
+        if (selectedPrice === "priceOver1000" && price <= 1000) show = false;
+
+        // Stock filter
+        if (showInStockOnly && !inStock) show = false;
+
+        card.style.display = show ? "block" : "none";
+      });
+    }
+
+    priceRadios.forEach((radio) => {
+      radio.addEventListener("change", filterProducts);
+    });
+
+    inStockCheckbox.addEventListener("change", filterProducts);
+  });
+</script>
+{% endblock %}

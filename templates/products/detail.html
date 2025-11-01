@@ -1,0 +1,510 @@
+{% extends 'base.html' %} {% load static %} {% block title %}{{ product.name }}
+- {{ company_name }}{% endblock %} {% block extra_css %}
+<style>
+  .product-detail-hero {
+    background: linear-gradient(
+      135deg,
+      var(--primary-color) 0%,
+      var(--primary-dark) 100%
+    );
+    padding: 120px 0 60px;
+    color: white;
+  }
+
+  .product-image-container {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2rem;
+  }
+
+  .product-image-main {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+  }
+
+  .product-thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 1rem;
+  }
+
+  .product-thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .product-thumbnail:hover,
+  .product-thumbnail.active {
+    border-color: var(--primary-color);
+  }
+
+  .product-info-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .product-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .specs-table {
+    width: 100%;
+  }
+
+  .specs-table tr {
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .specs-table td {
+    padding: 0.75rem 0;
+    vertical-align: top;
+  }
+
+  .specs-table td:first-child {
+    font-weight: 600;
+    color: var(--dark-color);
+    width: 40%;
+  }
+
+  .specs-table td:last-child {
+    color: var(--secondary-color);
+  }
+
+  .feature-badge {
+    background: var(--light-color);
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    display: inline-block;
+    font-size: 0.9rem;
+  }
+
+  .related-product-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+  }
+
+  .related-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Product Detail Hero -->
+<section class="product-detail-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="{% url 'home' %}" class="text-white">Home</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'product_list' %}" class="text-white">Products</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a
+            href="{% url 'product_list' %}?category={{ product.category.slug }}"
+            class="text-white"
+            >{{ product.category.name }}</a
+          >
+        </li>
+        <li class="breadcrumb-item active text-white" aria-current="page">
+          {{ product.name }}
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="badge bg-warning mb-3"
+          >{{ product.get_product_type_display }}</span
+        >
+        <h1 class="display-5 fw-bold mb-3">{{ product.name }}</h1>
+        <p class="lead mb-4">{{ product.description }}</p>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <div class="product-price">${{ product.price }}</div>
+          {% if product.in_stock %}
+          <span class="badge bg-success fs-6">In Stock</span>
+          {% else %}
+          <span class="badge bg-danger fs-6">Out of Stock</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <i class="fas fa-laptop-code display-1 text-warning opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Product Details -->
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <!-- Product Images -->
+      <div class="col-lg-6">
+        <div class="product-image-container">
+          {% if product.image %}
+          <img
+            src="{{ product.image.url }}"
+            alt="{{ product.name }}"
+            class="product-image-main"
+            id="mainProductImage"
+          />
+          {% else %}
+          <div
+            class="product-image-main bg-light d-flex align-items-center justify-content-center"
+          >
+            <i class="fas fa-laptop fa-5x text-muted"></i>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Thumbnails would go here if we had multiple images -->
+        <div class="product-thumbnails">
+          {% if product.image %}
+          <img
+            src="{{ product.image.url }}"
+            alt="{{ product.name }}"
+            class="product-thumbnail active"
+            onclick="changeMainImage(this)"
+          />
+          {% endif %}
+          <!-- Additional thumbnails can be added here -->
+        </div>
+      </div>
+
+      <!-- Product Information -->
+      <div class="col-lg-6">
+        <div class="product-info-card">
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+              <h2 class="fw-bold mb-2">Product Details</h2>
+              <span class="badge bg-primary">{{ product.category.name }}</span>
+            </div>
+            <div class="text-end">
+              <div class="product-price">${{ product.price }}</div>
+              {% if product.in_stock %}
+              <span class="badge bg-success">Available Now</span>
+              {% else %}
+              <span class="badge bg-danger">Backorder Only</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold mb-3">Key Features</h5>
+            <div class="mb-3">
+              {% if product.product_type == 'hardware' %}
+              <span class="feature-badge"
+                ><i class="fas fa-microchip me-2"></i>High Performance</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-bolt me-2"></i>Fast Processing</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-hdd me-2"></i>Ample Storage</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-memory me-2"></i>Upgradable</span
+              >
+              {% elif product.product_type == 'software' %}
+              <span class="feature-badge"
+                ><i class="fas fa-shield-alt me-2"></i>Secure</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-sync me-2"></i>Regular Updates</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-headset me-2"></i>Support Included</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-plug me-2"></i>Easy Integration</span
+              >
+              {% else %}
+              <span class="feature-badge"
+                ><i class="fas fa-star me-2"></i>Premium Quality</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-award me-2"></i>Warranty</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-shipping-fast me-2"></i>Fast Delivery</span
+              >
+              <span class="feature-badge"
+                ><i class="fas fa-tools me-2"></i>Support</span
+              >
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold mb-3">Specifications</h5>
+            <table class="specs-table">
+              <tbody>
+                {% if product.specifications %} {{
+                product.specifications|linebreaksbr }} {% else %}
+                <tr>
+                  <td>Type</td>
+                  <td>{{ product.get_product_type_display }}</td>
+                </tr>
+                <tr>
+                  <td>Category</td>
+                  <td>{{ product.category.name }}</td>
+                </tr>
+                <tr>
+                  <td>Condition</td>
+                  <td>New</td>
+                </tr>
+                <tr>
+                  <td>Warranty</td>
+                  <td>1 Year</td>
+                </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex gap-3">
+            {% if product.in_stock %}
+            <a
+              href="{% url 'contact' %}?product={{ product.name|urlencode }}&price={{ product.price }}"
+              class="btn btn-primary btn-lg flex-grow-1"
+            >
+              <i class="fas fa-shopping-cart me-2"></i>Inquire to Purchase
+            </a>
+            {% else %}
+            <button class="btn btn-secondary btn-lg flex-grow-1" disabled>
+              <i class="fas fa-clock me-2"></i>Out of Stock
+            </button>
+            {% endif %}
+            <a
+              href="{% url 'contact' %}?question=product_{{ product.id }}"
+              class="btn btn-outline-primary btn-lg"
+            >
+              <i class="fas fa-question-circle me-2"></i>Ask Question
+            </a>
+          </div>
+
+          <div class="mt-3 text-center">
+            <small class="text-muted">
+              <i class="fas fa-shield-alt me-1 text-success"></i>
+              Includes 1-year warranty and technical support
+            </small>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="text-center p-3 border rounded-3">
+              <i class="fas fa-shipping-fast text-primary fa-2x mb-2"></i>
+              <h6 class="fw-bold mb-1">Fast Delivery</h6>
+              <small class="text-muted">2-3 business days</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="text-center p-3 border rounded-3">
+              <i class="fas fa-shield-alt text-success fa-2x mb-2"></i>
+              <h6 class="fw-bold mb-1">1 Year Warranty</h6>
+              <small class="text-muted">Full coverage</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="text-center p-3 border rounded-3">
+              <i class="fas fa-headset text-info fa-2x mb-2"></i>
+              <h6 class="fw-bold mb-1">Support</h6>
+              <small class="text-muted">24/7 available</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Description -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="product-info-card">
+          <h3 class="fw-bold mb-4">Product Description</h3>
+          <div class="row">
+            <div class="col-lg-8">
+              {{ product.description|linebreaks }} {% if product.specifications
+              %}
+              <h5 class="fw-bold mt-4 mb-3">Detailed Specifications</h5>
+              <div class="bg-light rounded-3 p-4">
+                <pre
+                  class="mb-0"
+                  style="white-space: pre-wrap; font-family: inherit"
+                >
+{{ product.specifications }}</pre
+                >
+              </div>
+              {% endif %}
+            </div>
+            <div class="col-lg-4">
+              <div class="bg-primary text-white rounded-3 p-4">
+                <h5 class="fw-bold mb-3">Why Choose This Product?</h5>
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle me-2"></i>Quality Guaranteed
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle me-2"></i>Expert Support
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle me-2"></i>Warranty Protection
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle me-2"></i>Fast Delivery
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle me-2"></i>Easy Returns
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Products -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3">Related Products</h2>
+      <p class="lead text-muted">
+        You might also be interested in these products
+      </p>
+    </div>
+
+    <div class="row">
+      <!-- This would typically show actual related products -->
+      <div class="col-lg-3 col-md-6">
+        <div class="related-product-card bg-white p-3 text-center">
+          <div class="bg-light rounded-3 p-4 mb-3">
+            <i class="fas fa-laptop fa-2x text-primary"></i>
+          </div>
+          <h6 class="fw-bold">Similar Laptop</h6>
+          <p class="text-muted small mb-3">
+            Compare with similar specifications
+          </p>
+          <a
+            href="{% url 'product_list' %}?category={{ product.category.slug }}"
+            class="btn btn-outline-primary btn-sm"
+          >
+            View Similar
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="related-product-card bg-white p-3 text-center">
+          <div class="bg-light rounded-3 p-4 mb-3">
+            <i class="fas fa-desktop fa-2x text-info"></i>
+          </div>
+          <h6 class="fw-bold">Desktop Computers</h6>
+          <p class="text-muted small mb-3">Powerful desktop solutions</p>
+          <a
+            href="{% url 'product_list' %}?type=hardware"
+            class="btn btn-outline-primary btn-sm"
+          >
+            Browse Desktops
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="related-product-card bg-white p-3 text-center">
+          <div class="bg-light rounded-3 p-4 mb-3">
+            <i class="fas fa-tools fa-2x text-warning"></i>
+          </div>
+          <h6 class="fw-bold">Accessories</h6>
+          <p class="text-muted small mb-3">Enhance your setup</p>
+          <a
+            href="{% url 'product_list' %}?type=accessory"
+            class="btn btn-outline-primary btn-sm"
+          >
+            View Accessories
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="related-product-card bg-white p-3 text-center">
+          <div class="bg-light rounded-3 p-4 mb-3">
+            <i class="fas fa-shield-alt fa-2x text-success"></i>
+          </div>
+          <h6 class="fw-bold">Software</h6>
+          <p class="text-muted small mb-3">Essential software packages</p>
+          <a
+            href="{% url 'product_list' %}?type=software"
+            class="btn btn-outline-primary btn-sm"
+          >
+            Browse Software
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-4">Interested in This Product?</h2>
+    <p class="lead mb-4">
+      Contact us for pricing, availability, and custom configurations
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a
+        href="{% url 'contact' %}?product={{ product.name|urlencode }}"
+        class="btn btn-light btn-lg"
+      >
+        <i class="fas fa-envelope me-2"></i>Get Quote
+      </a>
+      <a href="tel:{{ company_phone }}" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-phone me-2"></i>Call Now
+      </a>
+      <a
+        href="https://wa.me/{{ whatsapp_number }}?text=Hi,%20I'm%20interested%20in%20{{ product.name|urlencode }}"
+        class="btn btn-success btn-lg"
+        target="_blank"
+      >
+        <i class="fab fa-whatsapp me-2"></i>WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script>
+  function changeMainImage(thumbnail) {
+    const mainImage = document.getElementById("mainProductImage");
+    mainImage.src = thumbnail.src;
+
+    // Update active thumbnail
+    document.querySelectorAll(".product-thumbnail").forEach((thumb) => {
+      thumb.classList.remove("active");
+    });
+    thumbnail.classList.add("active");
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,601 @@
+{% extends 'base.html' %} {% load crispy_forms_tags %} {% block title %}Contact
+Us - {{ company_name }}{% endblock %} {% block extra_css %}
+<style>
+  .contact-hero {
+    background: linear-gradient(
+      135deg,
+      var(--primary-color) 0%,
+      var(--primary-dark) 100%
+    );
+    padding: 120px 0 60px;
+    color: white;
+  }
+
+  .contact-info-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+  }
+
+  .contact-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .contact-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+  }
+
+  .contact-form-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+  }
+
+  .map-container {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    height: 400px;
+  }
+
+  .business-hours {
+    background: var(--light-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .business-hours li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .business-hours li:last-child {
+    border-bottom: none;
+  }
+
+  .quick-action-card {
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+  }
+
+  .quick-action-card:hover {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  .quick-action-card:hover .btn {
+    background: white;
+    color: var(--primary-color);
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Contact Hero -->
+<section class="contact-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold mb-3">Get In Touch</h1>
+        <p class="lead mb-4">
+          We're here to help with all your IT needs. Reach out to us for
+          support, quotes, or any questions.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#contact-form" class="btn btn-light btn-lg">
+            <i class="fas fa-envelope me-2"></i>Send Message
+          </a>
+          <a
+            href="tel:{{ company_phone }}"
+            class="btn btn-outline-light btn-lg"
+          >
+            <i class="fas fa-phone me-2"></i>Call Now
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <i class="fas fa-headset display-1 text-warning opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Information -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary mb-3">Multiple Ways to Reach Us</span>
+      <h2 class="display-5 fw-bold mb-3">Contact Information</h2>
+      <p class="lead text-muted">
+        Choose the most convenient way to get in touch with our team
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon bg-primary text-white">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h5 class="fw-bold mb-3">Phone Call</h5>
+          <p class="text-muted mb-3">Speak directly with our support team</p>
+          <a href="tel:{{ company_phone }}" class="btn btn-primary">
+            <i class="fas fa-phone me-2"></i>{{ company_phone }}
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon bg-success text-white">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h5 class="fw-bold mb-3">WhatsApp</h5>
+          <p class="text-muted mb-3">Quick chat and file sharing</p>
+          <a
+            href="https://wa.me/{{ whatsapp_number }}"
+            class="btn btn-success"
+            target="_blank"
+          >
+            <i class="fab fa-whatsapp me-2"></i>Start Chat
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon bg-warning text-white">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h5 class="fw-bold mb-3">Email</h5>
+          <p class="text-muted mb-3">Send detailed inquiries and attachments</p>
+          <a
+            href="mailto:{{ company_email }}"
+            class="btn btn-warning text-white"
+          >
+            <i class="fas fa-envelope me-2"></i>Send Email
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="contact-info-card">
+          <div class="contact-icon bg-info text-white">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h5 class="fw-bold mb-3">Visit Us</h5>
+          <p class="text-muted mb-3">Drop by our workshop for consultation</p>
+          <a href="#location" class="btn btn-info text-white">
+            <i class="fas fa-directions me-2"></i>Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form & Information -->
+<section class="py-5" id="contact-form">
+  <div class="container">
+    <div class="row">
+      <!-- Contact Form -->
+      <div class="col-lg-8 mb-5 mb-lg-0">
+        <div class="contact-form-card">
+          <h3 class="fw-bold mb-4">Send Us a Message</h3>
+          <p class="text-muted mb-4">
+            Fill out the form below and we'll get back to you within 24 hours.
+          </p>
+
+          {% if messages %} {% for message in messages %}
+          <div
+            class="alert alert-success alert-dismissible fade show"
+            role="alert"
+          >
+            <i class="fas fa-check-circle me-2"></i>{{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+            ></button>
+          </div>
+          {% endfor %} {% endif %}
+
+          <form method="post" id="contactForm">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-6 mb-3">{{ form.name|as_crispy_field }}</div>
+              <div class="col-md-6 mb-3">{{ form.email|as_crispy_field }}</div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">{{ form.phone|as_crispy_field }}</div>
+              <div class="col-md-6 mb-3">
+                {{ form.service_type|as_crispy_field }}
+              </div>
+            </div>
+
+            <div class="mb-3">{{ form.message|as_crispy_field }}</div>
+
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary btn-lg px-5">
+                <i class="fas fa-paper-plane me-2"></i>Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="col-lg-4">
+        <!-- Quick Actions -->
+        <div class="quick-action-card">
+          <i class="fas fa-tools fa-3x text-primary mb-3"></i>
+          <h5 class="fw-bold mb-3">Quick Service Booking</h5>
+          <p class="text-muted mb-3">Need immediate IT support?</p>
+          <a href="{% url 'booking' %}" class="btn btn-primary">
+            <i class="fas fa-calendar-check me-2"></i>Book Service Now
+          </a>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="business-hours">
+          <h5 class="fw-bold mb-4">Business Hours</h5>
+          <ul class="list-unstyled">
+            <li>
+              <span>Monday - Friday</span>
+              <strong>8:00 AM - 6:00 PM</strong>
+            </li>
+            <li>
+              <span>Saturday</span>
+              <strong>9:00 AM - 4:00 PM</strong>
+            </li>
+            <li>
+              <span>Sunday</span>
+              <strong>Emergency Only</strong>
+            </li>
+            <li>
+              <span>24/7 Support</span>
+              <strong class="text-success">Available</strong>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div class="contact-info-card bg-danger text-white mt-4">
+          <div class="contact-icon bg-white text-danger">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <h5 class="fw-bold mb-3">Emergency Support</h5>
+          <p class="mb-3">For urgent IT emergencies outside business hours</p>
+          <a href="tel:{{ company_phone }}" class="btn btn-light">
+            <i class="fas fa-phone me-2"></i>Emergency Call
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location Map -->
+<section class="py-5 bg-light" id="location">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3">Our Location</h2>
+      <p class="lead text-muted">
+        Visit our workshop for in-person consultation and services
+      </p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="map-container">
+          <!-- Google Map Embed -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.664321486109!2d91.783314215445!3d24.909437984030864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3750554b2c2a7a3f%3A0x4f7f5f5f5f5f5f5f!2sSylhet%2C%20Bangladesh!5e0!3m2!1sen!2sbd!4v1620000000000!5m2!1sen!2sbd"
+            width="100%"
+            height="400"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="contact-info-card h-100">
+          <h5 class="fw-bold mb-4">Visit Our Workshop</h5>
+
+          <div class="mb-4">
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-map-marker-alt text-primary fa-lg me-3 mt-1"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Address</h6>
+                <p class="text-muted mb-0">{{ company_address }}</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-clock text-warning fa-lg me-3 mt-1"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Working Hours</h6>
+                <p class="text-muted mb-0">
+                  Mon-Fri: 8:00 AM - 6:00 PM<br />Sat: 9:00 AM - 4:00 PM
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-3">
+              <i class="fas fa-parking text-success fa-lg me-3 mt-1"></i>
+              <div>
+                <h6 class="fw-bold mb-1">Parking</h6>
+                <p class="text-muted mb-0">Free parking available onsite</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <a
+              href="https://maps.google.com/?q={{ company_address|urlencode }}"
+              class="btn btn-primary"
+              target="_blank"
+            >
+              <i class="fas fa-directions me-2"></i>Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary mb-3">Quick Help</span>
+      <h2 class="display-5 fw-bold mb-3">Frequently Asked Questions</h2>
+      <p class="lead text-muted">Find quick answers to common questions</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq1"
+              >
+                How quickly can you respond to service requests?
+              </button>
+            </h2>
+            <div
+              id="faq1"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                We typically respond within 2 hours during business hours and
+                within 6 hours for after-hours requests. Emergency support is
+                available 24/7 for critical issues.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq2"
+              >
+                Do you offer on-site services?
+              </button>
+            </h2>
+            <div
+              id="faq2"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Yes, we offer both on-site and remote support services. On-site
+                services are available within our service area for an additional
+                fee.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq3"
+              >
+                What is your service warranty?
+              </button>
+            </h2>
+            <div
+              id="faq3"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                All our services come with a 90-day warranty. Hardware repairs
+                include a 90-day parts and labor warranty.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="accordion" id="faqAccordion2">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq4"
+              >
+                Do you provide support for both Windows and Mac?
+              </button>
+            </h2>
+            <div
+              id="faq4"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#faqAccordion2"
+            >
+              <div class="accordion-body">
+                Yes, we are experts in both Windows and macOS systems. Our
+                technicians are certified and experienced in both platforms.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq5"
+              >
+                What payment methods do you accept?
+              </button>
+            </h2>
+            <div
+              id="faq5"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion2"
+            >
+              <div class="accordion-body">
+                We accept cash, credit/debit cards, bank transfers, and mobile
+                payments. Payment is due upon completion of service unless
+                otherwise arranged.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq6"
+              >
+                Can you help with data recovery?
+              </button>
+            </h2>
+            <div
+              id="faq6"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion2"
+            >
+              <div class="accordion-body">
+                Yes, we offer professional data recovery services for hard
+                drives, SSDs, and other storage devices. Success rates vary
+                depending on the damage.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <p class="text-muted">
+        Didn't find your answer?
+        <a href="#contact-form" class="text-primary">Contact us directly</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-5 bg-primary text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-4">Ready to Get Started?</h2>
+    <p class="lead mb-4">
+      Contact us today and let's discuss how we can help with your IT needs
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="tel:{{ company_phone }}" class="btn btn-light btn-lg">
+        <i class="fas fa-phone me-2"></i>Call {{ company_phone }}
+      </a>
+      <a
+        href="https://wa.me/{{ whatsapp_number }}"
+        class="btn btn-success btn-lg"
+        target="_blank"
+      >
+        <i class="fab fa-whatsapp me-2"></i>WhatsApp Chat
+      </a>
+      <a href="{% url 'booking' %}" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-calendar-check me-2"></i>Book Service
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Form submission handling
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+      contactForm.addEventListener("submit", function () {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+        submitBtn.disabled = true;
+
+        // Re-enable after 5 seconds (in case of error)
+        setTimeout(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }, 5000);
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

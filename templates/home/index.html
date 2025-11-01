@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - {{ company_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero-section {
+    background: linear-gradient(
+      135deg,
+      var(--primary-color) 0%,
+      var(--primary-dark) 100%
+    );
+    padding: 180px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-image {
+    position: relative;
+    z-index: 2;
+  }
+
+  .floating-element {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section text-white">
+  <div class="hero-pattern"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content">
+        <h1 class="display-4 fw-bold mb-4">
+          We Keep Your Systems Running — Fast, Secure, and Smooth
+        </h1>
+        <p class="lead mb-4">
+          Professional IT solutions for businesses and individuals. Reliable
+          software and hardware support when you need it most.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'contact' %}" class="btn btn-light btn-lg px-4 py-3 fw-semibold">
+            <i class="fas fa-calendar-check me-2"></i>Get a Quote
+          </a>
+          <a href="tel:{{ company_phone }}" class="btn btn-outline-light btn-lg px-4 py-3 fw-semibold">
+            <i class="fas fa-phone me-2"></i>Call Now
+          </a>
+        </div>
+
+        <div class="row mt-5 pt-4">
+          <div class="col-md-4 text-center">
+            <div class="border-start border-3 border-warning ps-3">
+              <h4 class="fw-bold mb-1">500+</h4>
+              <p class="mb-0 opacity-75">Projects Completed</p>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="border-start border-3 border-success ps-3">
+              <h4 class="fw-bold mb-1">24/7</h4>
+              <p class="mb-0 opacity-75">Support Available</p>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="border-start border-3 border-info ps-3">
+              <h4 class="fw-bold mb-1">98%</h4>
+              <p class="mb-0 opacity-75">Satisfaction Rate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 hero-image text-center">
+        <div class="floating-element">
+          <i class="fas fa-laptop-code display-1 text-warning opacity-75"></i>
+        </div>
+        <div class="mt-4">
+          <div class="glass-effect rounded-3 p-4 d-inline-block">
+            <i class="fas fa-shield-alt fa-2x text-success me-3"></i>
+            <span class="fw-semibold">Secure & Reliable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary mb-3">Our Services</span>
+      <h2 class="display-5 fw-bold mb-3">Comprehensive IT Solutions</h2>
+      <p class="lead text-muted">
+        Professional services tailored to meet your technology needs
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="service-card bg-white rounded-3 p-4 h-100">
+          <div class="service-icon bg-primary text-white">
+            <i class="fas fa-code"></i>
+          </div>
+          <h4 class="fw-bold text-center mb-3">Software Services</h4>
+          <p class="text-muted text-center mb-4">
+            Complete software solutions including installation, development, and
+            maintenance for all your business needs.
+          </p>
+          <ul class="list-unstyled mb-4">
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Software Installation & Setup</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Security & Maintenance</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Academic & Productivity Tools</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Design & Creative Tools</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Digital Support & Troubleshooting</li>
+          </ul>
+          <div class="text-center">
+            <a href="{% url 'software_services' %}" class="btn btn-primary">Explore Software Services</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="service-card bg-white rounded-3 p-4 h-100">
+          <div class="service-icon bg-warning text-white">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h4 class="fw-bold text-center mb-3">Hardware Services</h4>
+          <p class="text-muted text-center mb-4">
+            Expert hardware repair and maintenance services to keep your
+            equipment running smoothly and efficiently.
+          </p>
+          <ul class="list-unstyled mb-4">
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Laptop & Desktop Repairs</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Component Upgrades</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Diagnostics & Troubleshooting</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Data Recovery Services</li>
+            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Preventive Maintenance</li>
+          </ul>
+          <div class="text-center">
+            <a href="{% url 'hardware_services' %}" class="btn btn-warning text-white">Explore Hardware Services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="badge bg-primary mb-3">Why Choose Us</span>
+        <h2 class="display-5 fw-bold mb-4">Expert IT Solutions You Can Trust</h2>
+        <p class="lead text-muted mb-5">
+          With years of experience and a commitment to excellence, we deliver
+          reliable IT services that keep your business running smoothly.
+        </p>
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="d-flex align-items-start">
+              <div class="bg-primary rounded-circle p-3 me-4">
+                <i class="fas fa-dollar-sign text-white fa-lg"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold">Affordable Pricing</h5>
+                <p class="text-muted mb-0">Competitive rates without compromising on quality or service.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="d-flex align-items-start">
+              <div class="bg-success rounded-circle p-3 me-4">
+                <i class="fas fa-bolt text-white fa-lg"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold">Fast Turnaround</h5>
+                <p class="text-muted mb-0">Quick and efficient service delivery to minimize downtime.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="d-flex align-items-start">
+              <div class="bg-warning rounded-circle p-3 me-4">
+                <i class="fas fa-shield-alt text-white fa-lg"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold">Trusted Expertise</h5>
+                <p class="text-muted mb-0">Trusted by schools, businesses, and individuals alike.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="d-flex align-items-start">
+              <div class="bg-info rounded-circle p-3 me-4">
+                <i class="fas fa-headset text-white fa-lg"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold">24/7 Support</h5>
+                <p class="text-muted mb-0">Round-the-clock customer support when you need it most.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca
+
+                <div class="col-lg-6">
+        <div class="position-relative">
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca97ff63?auto=format&fit=crop&w=800&q=80"
+            alt="Team working on IT solutions"
+            class="img-fluid rounded-3 shadow-lg"
+          />
+          <div
+            class="position-absolute top-50 start-50 translate-middle bg-white shadow-lg rounded-3 p-4 text-center"
+            style="width: 250px"
+          >
+            <i class="fas fa-certificate fa-2x text-primary mb-2"></i>
+            <h6 class="fw-bold mb-0">Certified IT Experts</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call To Action -->
+<section class="py-5 bg-primary text-white text-center">
+  <div class="container">
+    <h2 class="display-5 fw-bold mb-3">Ready to Elevate Your Tech Experience?</h2>
+    <p class="lead mb-4">Contact us today and get professional IT support you can trust.</p>
+    <a href="{% url 'contact' %}" class="btn btn-light btn-lg px-5 py-3 fw-semibold">
+      <i class="fas fa-envelope me-2"></i> Get in Touch
+    </a>
+  </div>
+</section>
+
+{% endblock %}
+

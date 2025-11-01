@@ -1,0 +1,371 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Hardware Services -
+{{ company_name }}{% endblock %} {% block extra_css %}
+<style>
+  .hardware-hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #2d3748 100%);
+    padding: 120px 0 60px;
+    color: white;
+  }
+
+  .repair-type-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .repair-type-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .repair-image {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .repair-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+  }
+
+  .service-features {
+    list-style: none;
+    padding: 0;
+  }
+
+  .service-features li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f1f1;
+    display: flex;
+    align-items: center;
+  }
+
+  .service-features li:last-child {
+    border-bottom: none;
+  }
+
+  .service-features li i {
+    color: var(--success-color);
+    margin-right: 0.75rem;
+    width: 20px;
+  }
+
+  .price-range {
+    background: linear-gradient(
+      135deg,
+      var(--primary-color),
+      var(--primary-dark)
+    );
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .comparison-table {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .comparison-table th {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1rem;
+  }
+
+  .comparison-table td {
+    padding: 1rem;
+    vertical-align: middle;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- Hardware Services Hero -->
+<section class="hardware-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold mb-3">Hardware Services & Repairs</h1>
+        <p class="lead mb-4">
+          Expert hardware repair and maintenance services to keep your devices
+          running smoothly and efficiently.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a
+            href="{% url 'booking' %}?service=hardware"
+            class="btn btn-warning btn-lg"
+          >
+            <i class="fas fa-tools me-2"></i>Book Hardware Repair
+          </a>
+          <a
+            href="tel:{{ company_phone }}"
+            class="btn btn-outline-light btn-lg"
+          >
+            <i class="fas fa-phone me-2"></i>Emergency Repair
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <i class="fas fa-tools display-1 text-warning opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Services Overview -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge bg-warning mb-3">Fast & Reliable</span>
+      <h2 class="display-5 fw-bold mb-3">Our Hardware Services</h2>
+      <p class="lead text-muted">
+        Comprehensive hardware solutions for all your devices
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4 text-center">
+        <div
+          class="bg-danger rounded-circle p-4 mx-auto mb-3"
+          style="width: 100px; height: 100px"
+        >
+          <i class="fas fa-wrench text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Repairs & Fixes</h5>
+        <p class="text-muted">Expert repair services for all hardware issues</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div
+          class="bg-success rounded-circle p-4 mx-auto mb-3"
+          style="width: 100px; height: 100px"
+        >
+          <i class="fas fa-rocket text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Upgrades</h5>
+        <p class="text-muted">Performance upgrades to extend device lifespan</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div
+          class="bg-info rounded-circle p-4 mx-auto mb-3"
+          style="width: 100px; height: 100px"
+        >
+          <i class="fas fa-search text-white fa-2x"></i>
+        </div>
+        <h5 class="fw-bold">Diagnostics</h5>
+        <p class="text-muted">
+          Comprehensive system diagnostics and troubleshooting
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Repair Services -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3">Hardware Repair Services</h2>
+      <p class="lead text-muted">
+        Professional repair services for all your hardware needs
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for service in services %} {% if service.service_type == 'repair' %}
+      <div class="col-lg-4 col-md-6">
+        <div class="repair-type-card bg-white">
+          {% if service.image %}
+          <img
+            src="{{ service.image.url }}"
+            alt="{{ service.name }}"
+            class="repair-image"
+          />
+          {% else %}
+          <div
+            class="repair-image bg-light d-flex align-items-center justify-content-center"
+          >
+            <i class="fas fa-tools fa-3x text-muted"></i>
+          </div>
+          {% endif %}
+          <div class="repair-badge">
+            <span class="badge bg-warning">{{ service.duration }}</span>
+          </div>
+          <div class="p-4">
+            <h4 class="fw-bold mb-3">{{ service.name }}</h4>
+            <p class="text-muted mb-4">{{ service.description }}</p>
+
+            <ul class="service-features mb-4">
+              <li><i class="fas fa-check"></i> Expert Diagnosis</li>
+              <li><i class="fas fa-check"></i> Quality Parts</li>
+              <li><i class="fas fa-check"></i> Professional Repair</li>
+              <li><i class="fas fa-check"></i> Testing & Quality Check</li>
+              <li><i class="fas fa-check"></i> 90-Day Warranty</li>
+            </ul>
+
+            <div class="text-center mb-3">
+              <span class="price-range">{{ service.price_range }}</span>
+            </div>
+
+            <div class="text-center">
+              <a
+                href="{% url 'booking' %}?service=hardware&type={{ service.name|urlencode }}"
+                class="btn btn-primary btn-sm"
+              >
+                <i class="fas fa-wrench me-2"></i>Book Repair
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %} {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Upgrade Services -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3">Hardware Upgrade Services</h2>
+      <p class="lead text-muted">
+        Boost your device performance with professional upgrades
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for service in services %} {% if service.service_type == 'upgrade' %}
+      <div class="col-lg-6">
+        <div class="repair-type-card bg-white">
+          <div class="row g-0">
+            <div class="col-md-4">
+              {% if service.image %}
+              <img
+                src="{{ service.image.url }}"
+                alt="{{ service.name }}"
+                class="repair-image h-100"
+              />
+              {% else %}
+              <div
+                class="h-100 bg-light d-flex align-items-center justify-content-center"
+              >
+                <i class="fas fa-microchip fa-2x text-muted"></i>
+              </div>
+              {% endif %}
+            </div>
+            <div class="col-md-8">
+              <div class="p-4">
+                <h4 class="fw-bold mb-3">{{ service.name }}</h4>
+                <p class="text-muted mb-3">{{ service.description }}</p>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="price-range">{{ service.price_range }}</span>
+                  <span class="badge bg-success">{{ service.duration }}</span>
+                </div>
+
+                <div class="text-end mt-3">
+                  <a
+                    href="{% url 'booking' %}?service=hardware&type={{ service.name|urlencode }}"
+                    class="btn btn-outline-primary btn-sm"
+                  >
+                    <i class="fas fa-rocket me-2"></i>Upgrade Now
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %} {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Service Comparison Table -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold mb-3">Service Comparison</h2>
+      <p class="lead text-muted">Choose the right service for your needs</p>
+    </div>
+
+    <div class="comparison-table">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Service Type</th>
+            <th>Typical Cost</th>
+            <th>Duration</th>
+            <th>Warranty</th>
+            <th>Best For</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for service in services %}
+          <tr>
+            <td>
+              <strong>{{ service.name }}</strong>
+              <br /><small class="text-muted"
+                >{{ service.get_service_type_display }}</small
+              >
+            </td>
+            <td>{{ service.price_range }}</td>
+            <td>{{ service.duration }}</td>
+            <td><span class="badge bg-success">90 Days</span></td>
+            <td>
+              {% if service.service_type == 'repair' %}
+              <small>Broken devices, hardware failures</small>
+              {% elif service.service_type == 'upgrade' %}
+              <small>Performance improvement</small>
+              {% else %}
+              <small>Issue identification</small>
+              {% endif %}
+            </td>
+            <td>
+              <a
+                href="{% url 'booking' %}?service=hardware&type={{ service.name|urlencode }}"
+                class="btn btn-primary btn-sm"
+              >
+                Book Now
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Repair CTA -->
+<section class="py-5 bg-danger text-white">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-4">Emergency Repair Service Available!</h2>
+    <p class="lead mb-4">
+      Got a hardware emergency? We offer same-day repair services for urgent
+      cases.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="tel:{{ company_phone }}" class="btn btn-light btn-lg">
+        <i class="fas fa-phone me-2"></i>Call Now: {{ company_phone }}
+      </a>
+      <a
+        href="https://wa.me/{{ whatsapp_number }}"
+        class="btn btn-success btn-lg"
+        target="_blank"
+      >
+        <i class="fab fa-whatsapp me-2"></i>WhatsApp Emergency
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
